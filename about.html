@@ -3,35 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Let's Learn Guitar</title>
+    <title>About Us | Music Magic Guitar Center and Institute</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --primary: #660080;
-            --accent: #e74c3c;
-            --bg: #f8f9fa;
+            --primary-dark: #4a005e;
+            --accent: #d97706;
+            --bg: #f6f5f9;
             --card-bg: #ffffff;
-            --text: #333333;
+            --surface-alt: #faf8fc;
+            --text: #1c1926;
+            --text-muted: #5a556b;
+            --border: #e5e0ec;
+            --shadow: 0 6px 20px rgba(20, 10, 35, 0.06);
         }
+
+        body.dark-mode {
+            --primary: #9d4edd;
+            --primary-dark: #3b004d;
+            --accent: #f59e0b;
+            --bg: #0c0b10;
+            --card-bg: #15131d;
+            --surface-alt: #1e1b29;
+            --text: #f3f1f8;
+            --text-muted: #a69fb8;
+            --border: #2a2538;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', sans-serif;
             margin: 0;
             padding: 0;
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, .btn-back {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         nav.top-bar {
-            background: #660080;
+            background: linear-gradient(90deg, #14081c 0%, #660080 50%, #14081c 100%);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.6rem 1.2rem;
+            padding: 0.6rem 1.25rem;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         .nav-left {
@@ -64,12 +98,13 @@
             display: none;
             flex-direction: column;
             position: absolute;
-            top: 40px;
+            top: 44px;
             left: 0;
-            background: #660080;
-            min-width: 180px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            border-radius: 6px;
+            background: #1f0a2b;
+            border: 1px solid rgba(255,255,255,0.15);
+            min-width: 200px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            border-radius: 8px;
             list-style: none;
             margin: 0;
             padding: 0.5rem 0;
@@ -81,14 +116,14 @@
         .nav-links li a {
             text-decoration: none;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            padding: 0.6rem 1.2rem;
+            padding: 0.65rem 1.2rem;
             display: block;
         }
         .nav-links li a:hover {
             background: rgba(255,255,255,0.1);
-            color: #ffcccc;
+            color: #fbbf24;
         }
 
         @media(min-width: 768px) {
@@ -98,19 +133,62 @@
                 flex-direction: row;
                 position: static;
                 background: transparent;
+                border: none;
                 box-shadow: none;
                 padding: 0;
-                gap: 1.2rem;
+                gap: 1.4rem;
             }
             .nav-links li a {
                 padding: 0;
             }
+            .nav-links li a:hover {
+                background: transparent;
+                color: #fbbf24;
+            }
         }
 
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
         .site-logo {
-            max-height: 55px;
-            width: auto;
-            object-fit: contain;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+            background-color: #000000;
+            transition: transform 0.25s ease;
+        }
+        .logo-container:hover .site-logo {
+            transform: scale(1.05);
+        }
+
+        .nav-right-icons {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .icon-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            color: #ffffff;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.22);
+            transform: scale(1.06);
         }
 
         .container {
@@ -121,9 +199,10 @@
 
         section {
             background: var(--card-bg);
+            border: 1px solid var(--border);
             padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
         }
 
         h1, h2 {
@@ -154,13 +233,13 @@
             height: auto;
             border-radius: 12px;
             border: 3px solid var(--primary);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
             display: block;
             margin: 0 auto;
         }
 
         .owner-name {
-            font-weight: bold;
+            font-weight: 700;
             font-size: 1.3rem;
             color: var(--primary);
             margin-top: 12px;
@@ -169,42 +248,41 @@
         .owner-title {
             font-weight: 600;
             font-size: 0.95rem;
-            color: #555;
+            color: var(--text);
             margin-top: 2px;
         }
 
         .owner-qualifications {
             font-size: 0.9rem;
-            color: #666;
+            color: var(--text-muted);
             margin-top: 6px;
             line-height: 1.4;
         }
 
         /* Instagram Thumbnail Preview Card */
         .insta-preview-card {
-            border: 1px solid #dbdbdb;
-            border-radius: 8px;
-            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--card-bg);
             overflow: hidden;
             text-decoration: none;
             color: inherit;
             display: block;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: var(--shadow);
             transition: transform 0.2s, box-shadow 0.2s;
             margin-top: 1.5rem;
             text-align: left;
         }
         .insta-preview-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         .insta-preview-header {
             display: flex;
             align-items: center;
             padding: 10px 12px;
             gap: 10px;
-            border-bottom: 1px solid #efefef;
-            background: #fafafa;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-alt);
         }
         .insta-avatar {
             width: 32px;
@@ -221,12 +299,12 @@
         .insta-handle {
             font-weight: 600;
             font-size: 0.9rem;
-            color: #262626;
+            color: var(--text);
         }
         .insta-thumbnail-container {
             width: 100%;
             height: 180px;
-            background: #eaeaea;
+            background: #141414;
             position: relative;
         }
         .insta-thumbnail-container img {
@@ -237,31 +315,58 @@
         .insta-footer {
             padding: 12px;
             font-size: 0.85rem;
-            color: #666;
-            background: #fff;
+            color: var(--text-muted);
+            background: var(--card-bg);
         }
         .insta-footer strong {
-            color: #262626;
+            color: var(--text);
             display: block;
             margin-bottom: 2px;
             font-size: 0.95rem;
         }
 
+        .contact-box {
+            margin-top: 1.75rem;
+            padding: 1.1rem 1.25rem;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+        }
+        .contact-box h3 {
+            margin: 0 0 0.5rem;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+        .contact-box p {
+            margin: 0.35rem 0;
+            font-size: 0.95rem;
+        }
+        .contact-box a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
         .btn-back {
             display: inline-block;
-            background: var(--primary);
+            background: #660080;
             color: white;
             padding: 0.6rem 1.2rem;
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: bold;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
             margin-bottom: 1rem;
+        }
+        .btn-back:hover {
+            background: #4a005e;
         }
 
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            background: #660080;
+            background: linear-gradient(90deg, #14081c 0%, #660080 50%, #14081c 100%);
             color: white;
             font-size: 0.9rem;
             margin-top: 3rem;
@@ -286,11 +391,14 @@
             </ul>
         </div>
 
-        <a href="index.html" class="logo-container">
-            <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/Sarang5.png?raw=true" alt="Logo" class="site-logo">
+        <a href="index.html" class="logo-container" title="Music Magic Guitar Center and Institute">
+            <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/music%20magic1.png?raw=true" alt="Music Magic Logo" class="site-logo">
         </a>
 
-        <div></div>
+        <div class="nav-right-icons">
+            <button class="icon-btn" id="themeToggle" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+            <a href="catalog.html" class="icon-btn" title="Guitar Catalog">🎸</a>
+        </div>
     </nav>
 
     <div class="container">
@@ -317,7 +425,7 @@
                             <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/Screenshot%202026-10-01%20011157.png?raw=true" alt="Instagram Post Thumbnail">
                         </div>
                         <div class="insta-footer">
-                            <strong>Follow us on Instagram</strong>
+                            <strong>Follow Music Magic on Instagram</strong>
                             Explore student progress & studio reels.
                         </div>
                     </a>
@@ -325,16 +433,23 @@
 
                 <div>
                     <h2>Professional Guitar Education & Training</h2>
-                    <p>At <strong>Let's Learn Guitar</strong>, located in the heart of Shivalik Nagar, Haridwar, we offer professional, structured, and goal-oriented guitar programs designed for aspiring musicians of all proficiency levels.</p>
+                    <p>At <strong>Music Magic Guitar Center and Institute</strong>, located in the heart of Shivalik Nagar, Haridwar, we offer professional, structured, and goal-oriented guitar programs designed for aspiring musicians of all proficiency levels.</p>
                     <p>Led by <strong>Rudraksh Bhagat</strong>, our teaching methodology combines comprehensive technical ear training, fretboard geometry, chord theory, and practical performance skills. Whether you are picking up a guitar for the first time or refining advanced fingerstyle and rhythm arrangements, our curriculum provides personalized attention to foster true artistic growth.</p>
-                    <p>In addition to instruction, our facility functions as a trusted music store offering hand-inspected, high-grade acoustic, electric, and traditional instruments tested personally by musicians to ensure optimal playability and tone.</p>
+                    <p>In addition to instruction, our facility functions as a trusted offline music showroom offering hand-inspected, high-grade acoustic, electric, and traditional instruments tested personally by musicians to ensure optimal playability and tone.</p>
+
+                    <div class="contact-box">
+                        <h3>Visit or Contact Us</h3>
+                        <p><strong>Institute:</strong> Music Magic Guitar Center and Institute</p>
+                        <p><strong>Address:</strong> C-27 Opposite Shiv Mandir Shivalik Nagar, Haridwar, Uttarakhand</p>
+                        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919910444964">+91 99104 44964</a></p>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
 
     <footer>
-        <p>&copy; 2026 Let's Learn Guitar. All rights reserved.</p>
+        <p>&copy; 2026 Music Magic Guitar Center and Institute. All rights reserved.</p>
     </footer>
 
     <script>
@@ -342,6 +457,24 @@
             let menu = document.getElementById("navMenu");
             menu.classList.toggle("show");
         }
+
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem("musicMagicTheme");
+            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+            document.body.classList.toggle("dark-mode", isDark);
+            const btn = document.getElementById("themeToggle");
+            if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("musicMagicTheme", isDark ? "dark" : "light");
+            const btn = document.getElementById("themeToggle");
+            if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+        }
+
+        applySavedTheme();
     </script>
 </body>
 </html>
