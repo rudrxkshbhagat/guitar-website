@@ -3,45 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Let's Learn Guitar | Classes & Store</title>
+    <title>Music Magic | Guitar Center & Institute</title>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Let's Learn Guitar | Classes & Store">
-    <meta property="og:description" content="Professional Guitar Classes and Quality Guitars in Shivalik Nagar, Haridwar. Tap to explore catalog and inquire!">
+    <meta property="og:title" content="Music Magic | Guitar Center & Institute">
+    <meta property="og:description" content="Professional Guitar Classes and Quality Guitars at Music Magic Guitar Center and Institute in Shivalik Nagar, Haridwar. Tap to explore catalog and inquire!">
     <meta property="og:image" content="https://github.com/rudrxkshbhagat/guitar-website/blob/main/Ad%20g1.jpg?raw=true">
     <meta property="og:url" content="https://rudrxkshbhagat.github.io/guitar-website/">
     <meta property="og:type" content="website">
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --primary: #660080;
-            --accent: #e74c3c;
-            --bg: #f8f9fa;
+            --primary-dark: #4a005e;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg: #f6f5f9;
             --card-bg: #ffffff;
-            --text: #333333;
-            --border: #e0e0e0;
+            --surface-alt: #faf8fc;
+            --text: #1c1926;
+            --text-muted: #5a556b;
+            --border: #e5e0ec;
+            --shadow: 0 6px 20px rgba(20, 10, 35, 0.06);
         }
+
+        body.dark-mode {
+            --primary: #9d4edd;
+            --primary-dark: #3b004d;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg: #0c0b10;
+            --card-bg: #15131d;
+            --surface-alt: #1e1b29;
+            --text: #f3f1f8;
+            --text-muted: #a69fb8;
+            --border: #2a2538;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', sans-serif;
             margin: 0;
             padding: 0;
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
             scroll-behavior: smooth;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, h4, .btn, .see-more-btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         /* Top Clean Navigation Bar */
         nav.top-bar {
-            background: #660080;
+            background: linear-gradient(90deg, #14081c 0%, #660080 50%, #14081c 100%);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.6rem 1.2rem;
+            padding: 0.6rem 1.25rem;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         .nav-left {
@@ -74,12 +109,13 @@
             display: none;
             flex-direction: column;
             position: absolute;
-            top: 40px;
+            top: 44px;
             left: 0;
-            background: #660080;
-            min-width: 180px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            border-radius: 6px;
+            background: #1f0a2b;
+            border: 1px solid rgba(255,255,255,0.15);
+            min-width: 200px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            border-radius: 8px;
             list-style: none;
             margin: 0;
             padding: 0.5rem 0;
@@ -91,14 +127,15 @@
         .nav-links li a {
             text-decoration: none;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            padding: 0.6rem 1.2rem;
+            padding: 0.65rem 1.2rem;
             display: block;
+            transition: color 0.2s, background 0.2s;
         }
         .nav-links li a:hover {
             background: rgba(255,255,255,0.1);
-            color: #ffcccc;
+            color: #fbbf24;
         }
 
         @media(min-width: 768px) {
@@ -108,42 +145,63 @@
                 flex-direction: row;
                 position: static;
                 background: transparent;
+                border: none;
                 box-shadow: none;
                 padding: 0;
-                gap: 1.2rem;
+                gap: 1.4rem;
             }
             .nav-links li a {
                 padding: 0;
             }
             .nav-links li a:hover {
                 background: transparent;
-                color: #ffcccc;
+                color: #fbbf24;
             }
         }
 
         .logo-container {
             display: flex;
             align-items: center;
+            gap: 0.65rem;
             text-decoration: none;
         }
         .site-logo {
-            max-height: 55px;
-            width: auto;
-            object-fit: contain;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+            background-color: #000000;
+            transition: transform 0.25s ease;
+        }
+        .logo-container:hover .site-logo {
+            transform: scale(1.05);
         }
 
         .nav-right-icons {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             align-items: center;
         }
         .icon-btn {
-            background: none;
-            border: none;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            font-size: 1.1rem;
+            font-size: 1rem;
             text-decoration: none;
             color: #ffffff;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.22);
+            transform: scale(1.06);
         }
 
         /* Slideshow Banner Styles */
@@ -151,9 +209,9 @@
             max-width: 1000px;
             position: relative;
             margin: 1.5rem auto 0;
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            box-shadow: var(--shadow);
             background: #000;
         }
         .slide {
@@ -162,39 +220,44 @@
             height: auto;
             max-height: 450px;
             object-fit: cover;
+            animation: fadeSlide 0.6s ease;
         }
         .slide.active {
             display: block;
         }
+        @keyframes fadeSlide {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
         .slideshow-dots {
             text-align: center;
             padding: 10px;
-            background: rgba(0,0,0,0.03);
             max-width: 1000px;
             margin: 0 auto;
         }
         .dot {
-            height: 10px;
-            width: 10px;
+            height: 9px;
+            width: 9px;
             margin: 0 4px;
             background-color: #bbb;
             border-radius: 50%;
             display: inline-block;
-            transition: background-color 0.6s ease;
+            transition: background-color 0.3s ease, transform 0.2s;
             cursor: pointer;
         }
         .dot.active {
             background-color: var(--primary);
+            transform: scale(1.2);
         }
 
         /* Trust Badges Bar Below Banner */
         .trust-badges-container {
             max-width: 1000px;
-            margin: 1rem auto;
+            margin: 0.75rem auto 1.25rem;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 0.8rem;
-            padding: 0.5rem 1rem;
+            padding: 0 1rem;
         }
         @media(min-width: 600px) {
             .trust-badges-container {
@@ -203,40 +266,43 @@
         }
         .trust-badge-item {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.5rem;
+            border-radius: 10px;
+            padding: 0.55rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
         }
         .trust-badge-item img {
             max-width: 100%;
             height: auto;
-            max-height: 55px;
+            max-height: 52px;
             object-fit: contain;
         }
 
         .container {
             max-width: 1000px;
-            margin: 1.5rem auto;
+            margin: 1rem auto 2rem;
             padding: 0 1rem;
         }
 
         section {
             background: var(--card-bg);
+            border: 1px solid var(--border);
             margin-bottom: 1.5rem;
             padding: 2rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         h2 { 
             color: var(--primary); 
             border-bottom: 2px solid var(--accent); 
             padding-bottom: 0.5rem; 
-            margin-top: 0; 
+            margin-top: 0;
+            font-size: 1.45rem;
+            letter-spacing: -0.01em;
         }
 
         /* About Section Snippet */
@@ -245,6 +311,10 @@
             flex-direction: column;
             gap: 1rem;
             align-items: flex-start;
+        }
+        .about-snippet p {
+            margin: 0;
+            color: var(--text);
         }
 
         /* YouTube Shorts Grid */
@@ -265,7 +335,7 @@
             background: #000;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
             position: relative;
             padding-top: 177.77%; /* 9:16 Aspect Ratio */
         }
@@ -279,11 +349,11 @@
             border: none;
         }
 
-        /* Catalog Grid - Mobile Friendly (2 Columns) */
+        /* Catalog Grid */
         .catalog-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 0.8rem;
+            gap: 0.9rem;
         }
         @media(min-width: 768px) {
             .catalog-grid { 
@@ -292,9 +362,9 @@
             }
         }
         .guitar-card {
-            background: #fff;
-            border: 1px solid #e1e1e1;
-            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -302,31 +372,30 @@
         }
         .guitar-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 18px rgba(102, 0, 128, 0.14);
         }
         .guitar-img {
             width: 100%;
-            height: 140px;
+            height: 150px;
             background: #ffffff;
             object-fit: contain;
-            padding: 8px;
+            padding: 10px;
         }
         @media(min-width: 768px) {
-            .guitar-img { height: 180px; }
+            .guitar-img { height: 185px; }
         }
         .guitar-info {
-            padding: 0.6rem;
+            padding: 0.85rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
         .guitar-info h3 { 
-            margin: 0 0 0.3rem; 
-            font-size: 0.85rem; 
-            color: #1a1a1a; 
-            line-height: 1.2;
-            height: 2.4em;
-            overflow: hidden;
+            margin: 0 0 0.4rem; 
+            font-size: 0.92rem; 
+            color: var(--text); 
+            line-height: 1.35;
+            min-height: 2.5em;
         }
         @media(min-width: 768px) {
             .guitar-info h3 { font-size: 1rem; }
@@ -334,53 +403,54 @@
 
         /* Price Formatting with Strikethrough MRP */
         .price-container {
-            margin: 0.4rem 0;
+            margin: 0.35rem 0 0.6rem;
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 2px;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .sale-price {
-            font-size: 1rem;
-            font-weight: bold;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--accent);
         }
         .mrp-price {
-            font-size: 0.75rem;
-            color: #888;
+            font-size: 0.8rem;
+            color: var(--text-muted);
             text-decoration: line-through;
             text-decoration-color: var(--accent);
             text-decoration-thickness: 1.5px;
         }
 
         .discount-note {
-            font-size: 0.7rem;
-            color: #555;
-            background: #fff9f9;
-            border-left: 2px solid var(--accent);
-            padding: 3px 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--surface-alt);
+            border-left: 3px solid var(--primary);
+            padding: 5px 8px;
+            border-radius: 0 4px 4px 0;
             margin-top: auto;
         }
 
         .see-more-btn-container {
             text-align: center;
-            margin-top: 1.5rem;
+            margin-top: 1.6rem;
         }
         .see-more-btn {
             display: inline-block;
-            background: #ff9800;
-            color: white;
-            padding: 0.7rem 2rem;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 25px;
+            background: #660080;
+            color: #ffffff;
+            padding: 0.75rem 2.1rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 999px;
             text-decoration: none;
-            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
-            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 14px rgba(102, 0, 128, 0.3);
+            transition: background 0.25s, transform 0.2s;
         }
         .see-more-btn:hover {
-            background: #e68a00;
-            transform: scale(1.03);
+            background: #4a005e;
+            transform: translateY(-2px);
         }
 
         /* Category Banners Section */
@@ -396,9 +466,9 @@
             }
         }
         .category-card {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             overflow: hidden;
             text-decoration: none;
             color: inherit;
@@ -408,31 +478,32 @@
         }
         .category-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 18px rgba(102, 0, 128, 0.14);
         }
         .category-card img {
             width: 100%;
-            height: 120px;
+            height: 130px;
             object-fit: cover;
+            background: #ffffff;
         }
         @media(min-width: 768px) {
-            .category-card img { height: 150px; }
+            .category-card img { height: 155px; }
         }
         .category-card-body {
-            padding: 0.6rem;
-            background: #fafafa;
+            padding: 0.75rem;
+            background: var(--surface-alt);
             flex-grow: 1;
             text-align: center;
         }
         .category-card-body h4 {
-            margin: 0 0 0.2rem;
-            font-size: 0.9rem;
+            margin: 0 0 0.25rem;
+            font-size: 0.95rem;
             color: var(--primary);
         }
         .category-card-body p {
             margin: 0;
-            font-size: 0.75rem;
-            color: #666;
+            font-size: 0.78rem;
+            color: var(--text-muted);
             line-height: 1.3;
         }
 
@@ -447,37 +518,36 @@
             .classes-grid { grid-template-columns: 1fr 1fr; }
         }
         .qr-box {
-            background: #f9f9f9;
-            padding: 1.5rem;
-            border-radius: 6px;
-            border: 1px solid #ddd;
+            background: var(--surface-alt);
+            padding: 1.6rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
             text-align: center;
         }
 
         /* Instagram Thumbnail Preview Card */
         .insta-preview-card {
-            border: 1px solid #dbdbdb;
-            border-radius: 8px;
-            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--card-bg);
             overflow: hidden;
             text-decoration: none;
             color: inherit;
             display: block;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: var(--shadow);
             transition: transform 0.2s, box-shadow 0.2s;
             margin-top: 1rem;
         }
         .insta-preview-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         .insta-preview-header {
             display: flex;
             align-items: center;
             padding: 10px 12px;
             gap: 10px;
-            border-bottom: 1px solid #efefef;
-            background: #fafafa;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-alt);
         }
         .insta-avatar {
             width: 32px;
@@ -494,12 +564,12 @@
         .insta-handle {
             font-weight: 600;
             font-size: 0.9rem;
-            color: #262626;
+            color: var(--text);
         }
         .insta-thumbnail-container {
             width: 100%;
             height: 220px;
-            background: #eaeaea;
+            background: #141414;
             position: relative;
         }
         .insta-thumbnail-container img {
@@ -510,11 +580,11 @@
         .insta-footer {
             padding: 12px;
             font-size: 0.85rem;
-            color: #666;
-            background: #fff;
+            color: var(--text-muted);
+            background: var(--card-bg);
         }
         .insta-footer strong {
-            color: #262626;
+            color: var(--text);
             display: block;
             margin-bottom: 2px;
             font-size: 0.95rem;
@@ -522,24 +592,42 @@
 
         .store-notice {
             text-align: center;
-            font-size: 0.95rem;
-            color: #555;
-            background: #fff3f2;
-            padding: 0.75rem;
-            border-radius: 4px;
+            font-size: 0.92rem;
+            color: var(--text);
+            background: var(--surface-alt);
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
             margin-bottom: 1.5rem;
-            border: 1px dashed var(--accent);
+            border: 1px dashed var(--primary);
         }
 
         .btn {
             display: inline-block;
-            background: var(--accent);
-            color: white;
+            background: #660080;
+            color: #ffffff;
             padding: 0.75rem 1.5rem;
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: bold;
-            margin-top: 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-top: 0.6rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn:hover {
+            background: #4a005e;
+            transform: translateY(-1px);
+        }
+
+        .contact-list p {
+            margin: 0.5rem 0;
+        }
+        .contact-list a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .contact-list a:hover {
+            text-decoration: underline;
         }
 
         .whatsapp-float {
@@ -550,13 +638,13 @@
             color: white;
             border-radius: 50px;
             padding: 10px 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.28);
             z-index: 9999;
             display: flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 0.9rem;
             transition: transform 0.2s;
         }
@@ -567,7 +655,7 @@
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            background: #660080;
+            background: linear-gradient(90deg, #14081c 0%, #660080 50%, #14081c 100%);
             color: white;
             font-size: 0.9rem;
         }
@@ -592,12 +680,13 @@
             </ul>
         </div>
 
-        <a href="index.html" class="logo-container">
-            <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/Sarang5.png?raw=true" alt="Logo" class="site-logo">
+        <a href="index.html" class="logo-container" title="Music Magic Guitar Center and Institute">
+            <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/music%20magic1.png?raw=true" alt="Music Magic Logo" class="site-logo">
         </a>
 
         <div class="nav-right-icons">
-            <a href="catalog.html" class="icon-btn" title="Catalog">🎸</a>
+            <button class="icon-btn" id="themeToggle" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+            <a href="catalog.html" class="icon-btn" title="Guitar Catalog">🎸</a>
         </div>
     </nav>
 
@@ -632,8 +721,8 @@
     </div>
 
     <!-- Floating WhatsApp Sticker -->
-    <a href="https://wa.me/919910444964?text=Hi,%20I%20want%20to%20inquire%20about%20guitar%20classes%20and%20guitars." class="whatsapp-float" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    <a href="https://wa.me/919910444964?text=Hi%20Music%20Magic,%20I%20want%20to%20inquire%20about%20guitar%20classes%20and%20guitars." class="whatsapp-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         WhatsApp Us
     </a>
 
@@ -641,9 +730,9 @@
 
         <!-- About Overview Section -->
         <section>
-            <h2>About The Institute</h2>
+            <h2>About Music Magic Guitar Center and Institute</h2>
             <div class="about-snippet">
-                <p>Welcome to <strong>Let's Learn Guitar</strong>! Founded out of pure passion for music, our institute serves as both a dedicated guitar learning hub and a specialized music store located in Shivalik Nagar, Haridwar.</p>
+                <p>Welcome to <strong>Music Magic Guitar Center and Institute</strong>! Founded out of pure passion for music, our institute serves as both a dedicated guitar learning hub and a specialized offline music showroom located in Shivalik Nagar, Haridwar.</p>
                 <a href="about.html" class="btn">Read Full Story & Meet The Instructor →</a>
             </div>
         </section>
@@ -651,7 +740,7 @@
         <!-- Student Performances Section -->
         <section>
             <h2>Student Performances & Guitar Shorts</h2>
-            <p style="color: #555; margin-bottom: 1rem;">Watch our students and instructors in action!</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Watch our students and instructors in action!</p>
 
             <div class="shorts-grid">
                 <div class="short-card">
@@ -739,7 +828,7 @@
         <!-- Category Banners Showcase -->
         <section>
             <h2>Explore Categories</h2>
-            <p style="color: #666; margin-top:-0.5rem; font-size: 0.9rem;">Browse our complete range of acoustic, electric, and traditional instruments in our catalog.</p>
+            <p style="color: var(--text-muted); margin-top:-0.5rem; font-size: 0.9rem;">Browse our complete range of acoustic, electric, and traditional instruments in our catalog.</p>
             
             <div class="category-banners-grid">
                 <!-- Category 1: Yamaha -->
@@ -785,7 +874,7 @@
             <h2>Guitar Classes & Inquiries</h2>
             <div class="classes-grid">
                 <div>
-                    <p style="margin-top: 0; color: #555;">Scan the QR code or use our quick form for class admissions and instrument availability inquiries.</p>
+                    <p style="margin-top: 0; color: var(--text-muted);">Scan the QR code or use our quick form for class admissions and instrument availability inquiries.</p>
                     
                     <!-- Instagram Preview Card -->
                     <a href="https://www.instagram.com/letslearnguitarclasses" target="_blank" class="insta-preview-card">
@@ -797,7 +886,7 @@
                             <img src="https://github.com/rudrxkshbhagat/guitar-website/blob/main/Screenshot%202026-10-01%20011157.png?raw=true" alt="Instagram Post Thumbnail">
                         </div>
                         <div class="insta-footer">
-                            <strong>Follow us on Instagram</strong>
+                            <strong>Follow Music Magic on Instagram</strong>
                             Stay connected with our latest studio activities & reels.
                         </div>
                     </a>
@@ -805,8 +894,8 @@
                 
                 <div class="qr-box">
                     <h3 style="color: var(--primary); margin-top: 0;">Quick Inquiry QR Code</h3>
-                    <p style="font-size: 0.9rem;">Scan with your phone camera or click below to fill out our Google Form.</p>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/w8U1Zzk7uMf3HA4D9" alt="Google Form QR Code" style="border: 3px solid white; border-radius: 4px;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Scan with your phone camera or click below to fill out our Google Form.</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/w8U1Zzk7uMf3HA4D9" alt="Google Form QR Code" style="border: 4px solid #ffffff; border-radius: 6px; background: #ffffff;">
                     <br>
                     <a href="https://forms.gle/w8U1Zzk7uMf3HA4D9" target="_blank" class="btn">Open Google Form</a>
                 </div>
@@ -816,25 +905,46 @@
         <!-- Contact & Location Section -->
         <section id="contact" style="margin-bottom: 0;">
             <h2>Contact Details</h2>
-            <p><strong>Institute Name:</strong> Let's Learn Guitar</p>
-            <p><strong>Location:</strong> C-27 Opposite Shiv Mandir Shivalik Nagar, Haridwar, Uttarakhand</p>
-            <p><strong>Contact:</strong> +91 99104 44964</p>
+            <div class="contact-list">
+                <p><strong>Institute Name:</strong> Music Magic Guitar Center and Institute</p>
+                <p><strong>Address:</strong> C-27 Opposite Shiv Mandir Shivalik Nagar, Haridwar, Uttarakhand</p>
+                <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919910444964">+91 99104 44964</a></p>
+            </div>
         </section>
 
     </div>
 
     <footer>
-        <p>&copy; 2026 Let's Learn Guitar. All rights reserved.</p>
+        <p>&copy; 2026 Music Magic Guitar Center and Institute. All rights reserved.</p>
     </footer>
 
-    <!-- Scripts for Menu Toggle & Slideshow -->
+    <!-- Scripts for Menu Toggle, Dark Mode & Slideshow -->
     <script>
         function toggleMenu() {
             let menu = document.getElementById("navMenu");
             menu.classList.toggle("show");
         }
 
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem("musicMagicTheme");
+            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+            document.body.classList.toggle("dark-mode", isDark);
+            const btn = document.getElementById("themeToggle");
+            if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("musicMagicTheme", isDark ? "dark" : "light");
+            const btn = document.getElementById("themeToggle");
+            if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+        }
+
+        applySavedTheme();
+
         let slideIndex = 0;
+        let slideTimer;
         showSlides();
 
         function showSlides() {
@@ -850,10 +960,11 @@
             }
             slides[slideIndex-1].style.display = "block";  
             dots[slideIndex-1].className += " active";
-            setTimeout(showSlides, 4000); 
+            slideTimer = setTimeout(showSlides, 4000); 
         }
 
         function currentSlide(n) {
+            clearTimeout(slideTimer);
             let slides = document.getElementsByClassName("slide");
             let dots = document.getElementsByClassName("dot");
             slideIndex = n;
@@ -865,6 +976,8 @@
             }
             slides[slideIndex].style.display = "block";
             dots[slideIndex].className += " active";
+            slideIndex++;
+            slideTimer = setTimeout(showSlides, 4000);
         }
     </script>
 </body>
